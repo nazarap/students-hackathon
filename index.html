@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хакатон — Спільні активності надворі</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a110d;
+    --bg2:#0e1a14;
+    --bg3:#122219;
+    --line:#22342b;
+    --line2:#1a2a22;
+    --ink:#ecf5ef;
+    --muted:#93a99d;
+    --faint:#63776b;
+    --lime:#c2ff4d;
+    --lime2:#9ef06a;
+    --dark:#0a110d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 32px}
+  .mono{font-family:'JetBrains Mono',monospace}
+  a{color:inherit;text-decoration:none}
+
+  /* eyebrow / section index */
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+
+  /* ---------------- HERO ---------------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(680px 420px at 78% -8%, rgba(194,255,77,.16), transparent 60%),
+      radial-gradient(560px 380px at 8% 12%, rgba(120,220,120,.10), transparent 60%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:0;opacity:.5;
+    background-image:linear-gradient(var(--line2) 1px,transparent 1px),linear-gradient(90deg,var(--line2) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0,transparent 88%);
+            mask-image:linear-gradient(180deg,#000 0,transparent 88%);
+  }
+  .hero-inner{position:relative;z-index:2;padding:96px 32px;max-width:1040px;margin:0 auto;width:100%}
+  .h-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px}
+  .h-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime)}
+  h1{
+    font-family:'Unbounded',sans-serif;font-weight:700;
+    font-size:clamp(38px,7.2vw,82px);line-height:.98;letter-spacing:-.02em;text-transform:uppercase;
+    margin-bottom:26px;max-width:14ch;
+  }
+  h1 .lime{color:var(--lime)}
+  .hero .sub{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:560px;line-height:1.55}
+  .cta-row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:40px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--dark);
+    font-family:'Unbounded',sans-serif;font-weight:600;font-size:15px;
+    padding:15px 26px;border-radius:999px;transition:transform .15s ease,box-shadow .15s ease;
+    box-shadow:0 0 0 rgba(194,255,77,0);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(194,255,77,.28)}
+  .btn-ghost{
+    display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:13.5px;
+    color:var(--muted);padding:14px 4px;
+  }
+  .btn-ghost:hover{color:var(--lime)}
+  .pillars{
+    display:flex;flex-wrap:wrap;gap:0;margin-top:58px;padding-top:26px;border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  }
+  .pillars span{display:flex;align-items:center;gap:12px;padding-right:26px}
+  .pillars span::before{content:"";width:6px;height:6px;background:var(--lime);border-radius:50%}
+
+  /* ---------------- SECTION SHELL ---------------- */
+  section{padding:88px 0;border-bottom:1px solid var(--line)}
+  .s-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px}
+  .s-idx{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--lime);padding-top:6px}
+  h2{
+    font-family:'Unbounded',sans-serif;font-weight:600;
+    font-size:clamp(26px,4.4vw,44px);line-height:1.05;letter-spacing:-.02em;text-transform:uppercase;
+  }
+  .lead{font-size:clamp(20px,2.8vw,27px);line-height:1.4;font-weight:500;max-width:20ch;font-family:'Unbounded',sans-serif;letter-spacing:-.01em}
+  p.body{color:var(--muted);font-size:17.5px;max-width:640px;margin-top:20px}
+  p.body strong{color:var(--ink);font-weight:600}
+
+  .split{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start}
+  @media(max-width:760px){.split{grid-template-columns:1fr;gap:20px}}
+
+  /* ---------------- TRACKS ---------------- */
+  .intro-line{color:var(--muted);font-size:17px;max-width:620px;margin-bottom:36px}
+  .tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .track{
+    background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px 26px 30px;
+    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;overflow:hidden;
+  }
+  .track:hover{transform:translateY(-4px);border-color:rgba(194,255,77,.5);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .track .tn{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--lime);margin-bottom:20px}
+  .track h3{font-family:'Unbounded',sans-serif;font-weight:600;font-size:19px;letter-spacing:-.01em;margin-bottom:10px}
+  .track p{color:var(--muted);font-size:15.5px;line-height:1.55}
+  .track.more{background:transparent;border-style:dashed;display:flex;flex-direction:column;justify-content:center}
+  .track.more h3{color:var(--lime)}
+
+  /* ---------------- PRINCIPLES ---------------- */
+  .principles{display:grid;gap:0;border-top:1px solid var(--line2)}
+  .principles .pr{display:flex;gap:24px;padding:24px 4px;border-bottom:1px solid var(--line2);align-items:baseline}
+  .principles .pr .n{font-family:'Unbounded',sans-serif;font-weight:600;font-size:18px;color:var(--lime);flex:none;width:34px}
+  .principles .pr .t{font-size:17.5px;color:var(--ink)}
+  .principles .pr .t b{color:#fff;font-weight:600}
+
+  /* ---------------- REQUIREMENTS ---------------- */
+  .reqs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .req{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 22px 20px 54px;position:relative}
+  .req::before{
+    content:"";position:absolute;left:18px;top:21px;width:22px;height:22px;border-radius:6px;
+    background:rgba(194,255,77,.14);border:1px solid rgba(194,255,77,.4);
+  }
+  .req::after{content:"";position:absolute;left:25px;top:25px;width:7px;height:12px;border:solid var(--lime);border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+  .req b{font-weight:600;color:#fff}
+  .req span{color:var(--muted);font-size:15px;display:block;margin-top:3px}
+
+  /* ---------------- JUDGING ---------------- */
+  .judge{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .jc{background:var(--bg2);border:1px solid var(--line);border-top:3px solid var(--lime);border-radius:0 0 14px 14px;padding:24px 24px 26px}
+  .jc h4{font-family:'Unbounded',sans-serif;font-weight:600;font-size:16px;margin-bottom:8px}
+  .jc p{color:var(--muted);font-size:15px}
+  .callout{
+    margin-top:22px;padding:22px 26px;background:rgba(194,255,77,.07);border:1px solid rgba(194,255,77,.25);
+    border-radius:14px;font-size:16px;color:var(--ink);
+  }
+  .callout b{color:var(--lime)}
+
+  /* ---------------- REFERENCES ---------------- */
+  .refs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .ref{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .ref .rc{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+  .ref .ra{font-family:'Unbounded',sans-serif;font-weight:500;font-size:16px}
+  .ref-note{margin-top:20px;color:var(--faint);font-size:15px}
+
+  /* ---------------- SUBMISSION ---------------- */
+  .sub-list{display:grid;gap:12px;counter-reset:s}
+  .sub-item{display:flex;gap:18px;align-items:baseline;padding:20px 24px;background:var(--bg2);border:1px solid var(--line);border-radius:12px}
+  .sub-item::before{counter-increment:s;content:"0" counter(s);font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--lime);flex:none;transform:translateY(-1px)}
+  .st{font-size:16.5px;line-height:1.55}
+  .st b{font-weight:600;color:#fff}
+  .st .d{color:var(--muted)}
+
+  /* ---------------- FAQ ---------------- */
+  .faq{border-top:1px solid var(--line2)}
+  details{border-bottom:1px solid var(--line2)}
+  summary{
+    list-style:none;cursor:pointer;padding:22px 4px;display:flex;justify-content:space-between;gap:20px;align-items:center;
+    font-family:'Unbounded',sans-serif;font-weight:500;font-size:17px;letter-spacing:-.01em;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .pm{font-family:'JetBrains Mono',monospace;color:var(--lime);flex:none;transition:transform .2s ease}
+  details[open] summary .pm{transform:rotate(45deg)}
+  details p{padding:0 4px 24px;color:var(--muted);font-size:16px;max-width:720px}
+
+  /* ---------------- CTA BAND ---------------- */
+  .band{background:var(--lime);color:var(--dark);border-bottom:none}
+  .band .wrap{text-align:center;padding-top:16px;padding-bottom:16px}
+  .band h2{font-size:clamp(28px,5vw,52px);margin-bottom:18px}
+  .band p{font-size:19px;max-width:520px;margin:0 auto 34px;color:#16351a;font-weight:500}
+  .btn-dark{
+    display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:var(--lime);
+    font-family:'Unbounded',sans-serif;font-weight:600;font-size:15px;padding:16px 30px;border-radius:999px;
+    transition:transform .15s ease;
+  }
+  .btn-dark:hover{transform:translateY(-2px)}
+
+  footer{padding:40px 0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase}
+
+  @media(max-width:760px){
+    .wrap,.hero-inner{padding-left:22px;padding-right:22px}
+    .nav .navlinks{display:none}
+    .tracks,.reqs,.judge{grid-template-columns:1fr}
+    .refs{grid-template-columns:1fr 1fr}
+    section{padding:60px 0}
+    .pillars span{padding-right:16px;font-size:11.5px}
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="h-tag"><span class="dot"></span><span class="eyebrow">Командний хакатон</span></div>
+    <h1>Застосунок для спільних активностей <span class="lime">надворі</span></h1>
+    <p class="sub">Продукт, що об'єднує людей для спільного часу надворі. Що робити разом — вирішуєте ви.</p>
+
+    <div class="cta-row">
+      <a href="#tracks" class="btn">Обрати напрям →</a>
+      <a href="#judging" class="btn-ghost">// як оцінюємо</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- CHALLENGE -->
+  <section id="challenge">
+    <div class="wrap">
+      <div class="s-head"><span class="s-idx">01</span><h2>Завдання</h2></div>
+      <div class="split">
+        <p class="lead">Застосунок, який робить спільну активність надворі зручнішою, цікавішою або веселішою.</p>
+        <div>
+          <p class="body">Координація зустрічі, маршрут із точками, спільний рух, гра, спорт — або щось, чого ще немає.</p>
+          <p class="body">Активність, аудиторію й форму ви обираєте самі. <strong>Вибір ідеї — частина завдання.</strong></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section id="tracks">
+    <div class="wrap">
+      <div class="s-head"><span class="s-idx">02</span><h2>Напрями</h2></div>
+      <p class="intro-line">Кілька напрямів, щоб задати вектор. Це не готові ідеї на вибір, а приклади того, куди можна рухатися — свою ідею ви створюєте самі.</p>
+      <div class="tracks">
+        <div class="track"><div class="tn">01</div><h3>Координація</h3><p>Зібрати групу в потрібний час і місці — та бачити, хто вже в дорозі.</p></div>
+        <div class="track"><div class="tn">02</div><h3>Локація</h3><p>Тримати всю компанію на одній карті, щоб ніхто не загубився.</p></div>
+        <div class="track"><div class="tn">03</div><h3>Квест</h3><p>Перетворити прогулянку районом на пригоду з точками й підказками.</p></div>
+        <div class="track"><div class="tn">04</div><h3>Рух</h3><p>Рахувати спільний маршрут і кілометри — та змагатися між собою.</p></div>
+        <div class="track"><div class="tn">05</div><h3>Спорт</h3><p>Знайти людей на гру чи пробіжку поблизу — та зібрати склад.</p></div>
+        <div class="track more"><h3>+ Свій напрям</h3><p>Список — лише орієнтир. Нові ідеї вітаються.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUIREMENTS -->
+  <section id="requirements">
+    <div class="wrap">
+      <div class="s-head"><span class="s-idx">03</span><h2>Вимоги</h2></div>
+      <p class="intro-line">Ці вимоги мають бути дотримані в кожному проекті, незалежно від обраної ідеї.</p>
+      <div class="reqs">
+        <div class="req"><b>Готовий продукт</b><span>Краще одна ідея, доведена до готового стану, ніж десять напівготових.</span></div>
+        <div class="req"><b>Для групи людей</b><span>Кілька людей разом, а не інструмент для одного.</span></div>
+        <div class="req"><b>Для активностей надворі</b><span>Активність у реальному світі, а не лише на екрані.</span></div>
+        <div class="req"><b>Власна ідея</b><span>А не копіювання готових рішень.</span></div>
+        <div class="req"><b>Справжня цінність</b><span>Ідея має вирішувати проблему або створювати користь. Шукайте те, що цікаво вам і вашим друзям.</span></div>
+        <div class="req"><b>Mobile-first</b><span>Продукт живе в телефоні, у русі — так його й проєктуйте.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JUDGING -->
+  <section id="judging">
+    <div class="wrap">
+      <div class="s-head"><span class="s-idx">04</span><h2>Оцінювання</h2></div>
+      <div class="judge">
+        <div class="jc"><h4>Продукт і розуміння</h4><p>Для кого, навіщо, яку проблему вирішує або яку користь приносить.</p></div>
+        <div class="jc"><h4>Робочий продукт</h4><p>Головний сценарій працює без збоїв та готовий до використання.</p></div>
+        <div class="jc"><h4>Технічна реалізація</h4><p>Оцінка вашого коду та його розуміння.</p></div>
+        <div class="jc"><h4>Живий захист (Pitch)</h4><p>Презентація вашого продукту та відповіді на продуктові й технічні запитання.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section id="refs">
+    <div class="wrap">
+      <div class="s-head"><span class="s-idx">05</span><h2>Натхнення</h2></div>
+      <p class="intro-line">Продукти, від яких можна відштовхнутися. Орієнтир, а не зразок для копіювання.</p>
+      <div class="refs">
+        <div class="ref"><div class="rc">Походи</div><div class="ra">AllTrails · Komoot</div></div>
+        <div class="ref"><div class="rc">Біг, велик</div><div class="ra">Strava · Nike Run Club</div></div>
+        <div class="ref"><div class="rc">Локація групи</div><div class="ra">Life360 · Snap Map</div></div>
+        <div class="ref"><div class="rc">Збір на активність</div><div class="ra">Meetup · Spond</div></div>
+        <div class="ref"><div class="rc">Спорт поруч</div><div class="ra">Good Rec · OpenSports</div></div>
+        <div class="ref"><div class="rc">Ігри та квести</div><div class="ra">Pokémon GO · Geocaching</div></div>
+      </div>
+      <p class="ref-note">Ці продукти величезні — не клонуйте. Візьміть один зріз і зробіть його бездоганно.</p>
+    </div>
+  </section>
+
+  <!-- SUBMISSION -->
+  <section id="submission">
+    <div class="wrap">
+      <div class="s-head"><span class="s-idx">06</span><h2>Здача</h2></div>
+      <div class="sub-list">
+        <div class="sub-item"><div class="st"><b>Репозиторій</b> <span class="d">— з кодом проєкту.</span></div></div>
+        <div class="sub-item"><div class="st"><b>Відео презентація</b> <span class="d">— короткий огляд продукту.</span></div></div>
+        <div class="sub-item"><div class="st"><b>Текстова презентація</b> <span class="d">— landing, PDF, PPTX або інший формат презентації продукту, команди та підходів.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="s-head"><span class="s-idx">07</span><h2>FAQ</h2></div>
+      <div class="faq">
+        <details open>
+          <summary>Чи можна обрати будь-яку ідею?<span class="pm">+</span></summary>
+          <p>Так, у межах теми. Головне, щоб продукт був для групи й про активність надворі — усе інше на ваш розсуд.</p>
+        </details>
+        <details>
+          <summary>А якщо нашої ідеї немає серед напрямів?<span class="pm">+</span></summary>
+          <p>Чудово. Напрями — лише орієнтир, щоб окреслити поле. Новий, свій кут вітається найбільше.</p>
+        </details>
+        <details>
+          <summary>Наскільки важливий дизайн?<span class="pm">+</span></summary>
+          <p>Головний сценарій має бути зрозумілим без ваших пояснень. Краса вторинна, зручність — ні.</p>
+        </details>
+        <details>
+          <summary>Чи обов'язково тестувати на реальних людях?<span class="pm">+</span></summary>
+          <p>Так. Продукт, якого ніхто не пробував, майже завжди видно одразу. Дайте його друзям і врахуйте відгук.</p>
+        </details>
+        <details>
+          <summary>Що відбувається на живому захисті?<span class="pm">+</span></summary>
+          <p>Коротка презентація вашого продукту та відповіді на продуктові й технічні запитання журі.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="band">
+    <div class="wrap">
+      <h2>Це ваш продукт</h2>
+      <p>Оберіть те, чим користувалися б самі — і зробіть так, щоб воно працювало.</p>
+      <a href="#tracks" class="btn-dark">До напрямів →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>Командний хакатон — Спільні активності надворі</footer>
+
+</body>
+</html>
